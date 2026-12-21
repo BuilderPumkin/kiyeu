@@ -1,0 +1,8 @@
+node_modules
+dist
+.DS_Store
+scratch_raw
+3d-pipeline/renders
+3d-pipeline/blender/scenes
+*.blend
+*.blend1

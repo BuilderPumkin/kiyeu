@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#06060B" />
+  <title>Thiệp Tarot Kỷ Yếu K28 — Ngô Quang Thành Hưng</title>
+  <meta
+    name="description"
+    content="Thiệp mời Lễ Kỷ Yếu A3K28 phong cách Dark Tarot Storytelling &amp; JoJo Stand Gacha — Ngô Quang Thành Hưng, THPT Phan Huy Chú — Đống Đa."
+  />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%2311101B'/%3E%3Cpath d='M32 10 L37 27 L54 32 L37 37 L32 54 L27 37 L10 32 L27 27 Z' fill='none' stroke='%23E8C56E' stroke-width='3'/%3E%3C/svg%3E"
+  />
+
+  <!-- Vietnamese Unicode Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="./src/css/tokens.css" />
+  <link rel="stylesheet" href="./src/css/main.css" />
+</head>
+<body>
+  <a class="skip-to-content" href="#chapter-stands">Đi tới bộ bài Stand K28</a>
+
+  <!-- Interactive Sparse Outer-Space Starfield Canvas (preserved untouched!) -->
+  <canvas id="ripple-canvas" class="ripple-canvas" aria-hidden="true"></canvas>
+
+  <!-- Persistent Three.js WebGL 3D Storytelling Canvas (5 finalized Blender .glb models) -->
+  <canvas id="world-3d-canvas" class="world-3d-canvas" aria-hidden="true"></canvas>
+
+  <!-- Suggestion #2: Fullscreen Smooth Stand Nebula Glow (outside perspective containers!) -->
+  <div id="stand-atmosphere-glow" class="stand-atmosphere-glow" aria-hidden="true"></div>
+
+  <!-- Subtle Ambient Stand Silhouette Backdrop on Hover -->
+  <div id="ambient-backdrop" class="ambient-backdrop" aria-hidden="true">
+    <img id="ambient-backdrop-img" class="ambient-backdrop__img" src="" alt="" />
+  </div>
+
+  <!-- Custom 4-Corner Bracket Reticle Cursor (Desktop pointer: fine) -->
+  <div id="reticle-layer" class="reticle-layer" aria-hidden="true">
+    <svg id="reticle-svg" class="reticle-svg" width="44" height="44" viewBox="0 0 44 44">
+      <path id="reticle-tl" class="reticle-bracket" />
+      <path id="reticle-tr" class="reticle-bracket" />
+      <path id="reticle-br" class="reticle-bracket" />
+      <path id="reticle-bl" class="reticle-bracket" />
+    </svg>
+    <div id="reticle-dot" class="reticle-dot"></div>
+  </div>
+
+  <!-- Option B Luxury Summon VFX Overlay (Magic Circle + Speedlines + Luminous Bloom + SFX) -->
+  <div id="anime-fx-overlay" class="anime-fx-overlay" aria-hidden="true">
+    <svg id="fx-speedlines-svg" class="fx-speedlines-svg" viewBox="0 0 1200 800" preserveAspectRatio="none"></svg>
+    <svg id="fx-summon-circle" class="fx-summon-circle" viewBox="0 0 400 400">
+      <circle cx="200" cy="200" r="176" fill="none" stroke="currentColor" stroke-width="1.8" stroke-dasharray="14 8" />
+      <circle cx="200" cy="200" r="150" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.7" />
+      <polygon points="200,32 346,284 54,284" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.75" />
+      <polygon points="200,368 54,116 346,116" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.75" />
+      <circle cx="200" cy="200" r="56" fill="none" stroke="currentColor" stroke-width="2" />
+    </svg>
+    <div id="fx-impact-flash" class="fx-impact-flash"></div>
+    <div id="fx-sfx-burst" class="fx-sfx-burst" translate="no">ゴゴゴ</div>
+  </div>
+
+  <!-- Celebratory & Summon Particle Burst Canvas -->
+  <canvas id="rsvp-burst-canvas" class="rsvp-burst-canvas" aria-hidden="true"></canvas>
+
+  <!-- Minimal Sticky Translucent Navigation (Zero sound button — audio enabled by default!) -->
+  <header class="top-bar-sticky">
+    <div class="top-bar">
+      <a href="#chapter-prologue" class="brand-chip" translate="no" data-cursor-lock>
+        <svg class="brand-chip__star" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 1 L14.8 9.2 L23 12 L14.8 14.8 L12 23 L9.2 14.8 L1 12 L9.2 9.2 Z" />
+        </svg>
+        <span data-bind="meta.badge">ARCANA DECK // K28</span>
+      </a>
+
+      <nav class="utility-controls" aria-label="Điều hướng nhanh">
+        <button type="button" id="btn-hero-rsvp" class="btn btn--primary btn--sm" data-cursor-lock>
+          <span>Đăng kí ngay</span>
+        </button>
+        <button type="button" id="btn-toggle-quickread" class="btn btn--ghost btn--sm" aria-pressed="false" data-cursor-lock>
+          <span>Đọc nhanh</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Minimal Right-Side Chapter Progress Rail -->
+  <nav class="chapter-rail" aria-label="Tiến trình chương">
+    <a href="#chapter-prologue" class="chapter-rail__item is-active" aria-current="true" data-cursor-lock>
+      <span class="chapter-rail__label">00</span>
+      <span class="chapter-rail__dot" aria-hidden="true"></span>
+    </a>
+    <a href="#chapter-convergence" class="chapter-rail__item" aria-current="false" data-cursor-lock>
+      <span class="chapter-rail__label">I</span>
+      <span class="chapter-rail__dot" aria-hidden="true"></span>
+    </a>
+    <a href="#chapter-stands" class="chapter-rail__item" aria-current="false" data-cursor-lock>
+      <span class="chapter-rail__label">II</span>
+      <span class="chapter-rail__dot" aria-hidden="true"></span>
+    </a>
+    <a href="#chapter-epilogue" class="chapter-rail__item" aria-current="false" data-cursor-lock>
+      <span class="chapter-rail__label">III</span>
+      <span class="chapter-rail__dot" aria-hidden="true"></span>
+    </a>
+  </nav>
+
+  <div class="site-shell">
+    <!-- =====================================================
+         CHAPTER 00 — PROLOGUE (Floating Typography + 3D Stand Arrow GLB)
+         ===================================================== -->
+    <section id="chapter-prologue" class="story-chapter chapter-prologue story-runway" aria-label="Chương mở đầu">
+      <div class="story-sticky-stage">
+        <span class="chapter-watermark chapter-watermark--left" aria-hidden="true">00</span>
+        <div class="floating-copy floating-copy--editorial-left">
+          <p class="chapter-eyebrow" data-bind="storytelling.prologueTitle" translate="no">CHAPTER 00 · PROLOGUE</p>
+          <div class="editorial-rule" aria-hidden="true"></div>
+          <h1 class="hero-title float-text">LỄ KỶ YẾU NIÊN KHÓA K28</h1>
+          <p class="hero-host">
+            <span data-bind="host.name">Ngô Quang Thành Hưng</span>
+            <span class="hero-host__sub"> · <span data-bind="host.className">A3K28 · THPT Phan Huy Chú — Đống Đa</span></span>
+          </p>
+          <p class="prologue-tagline" data-bind="storytelling.prologueLine">
+            Ba năm một khoảnh khắc · 5 linh hồn sắp thức tỉnh.
+          </p>
+          <a href="#chapter-convergence" class="scroll-cue-link" data-cursor-lock>
+            <span>Cuộn để khám phá</span>
+            <span class="scroll-cue-arrow" aria-hidden="true">↓</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         CHAPTER I — THE CONVERGENCE (Airy 3-Tier Open Cosmic Time + Left Clockwork GLB)
+         ===================================================== -->
+    <section id="chapter-convergence" class="story-chapter chapter-convergence story-runway" aria-label="Chương I — Hội tụ thời gian">
+      <div class="story-sticky-stage">
+        <span class="chapter-watermark chapter-watermark--right" aria-hidden="true">I</span>
+        <div class="floating-copy floating-copy--editorial-right time-tiers">
+          <!-- Tier 1: Sculptural Date Identity -->
+          <div class="time-tier time-tier--date">
+            <p class="chapter-eyebrow" data-bind="storytelling.chapter1Title" translate="no">CHAPTER I · THE CONVERGENCE</p>
+            <div class="editorial-rule" aria-hidden="true"></div>
+            <h2 class="date-hero-num" aria-label="Chủ Nhật, 27 Tháng 12, 2026">27 <span class="date-sep">·</span> 12 <span class="date-sep">·</span> 2026</h2>
+            <p class="date-subtitle">Chủ Nhật · Tháng Mười Hai</p>
+            <p class="chapter-lead time-lead" data-bind="storytelling.chapter1Lead">
+              Thời gian dần chậm lại trước cột mốc cuối cùng của niên khóa A3K28.
+            </p>
+          </div>
+
+          <!-- Tier 2: Open Borderless Countdown (separated by golden star dots) -->
+          <div class="time-tier countdown--cosmic" aria-label="Đếm ngược tới lễ kỷ yếu">
+            <div class="cosmic-unit">
+              <span class="cosmic-num" id="cd-days">00</span>
+              <span class="cosmic-label">Ngày</span>
+            </div>
+            <span class="cosmic-star-sep" aria-hidden="true">✦</span>
+            <div class="cosmic-unit">
+              <span class="cosmic-num" id="cd-hours">00</span>
+              <span class="cosmic-label">Giờ</span>
+            </div>
+            <span class="cosmic-star-sep" aria-hidden="true">✦</span>
+            <div class="cosmic-unit">
+              <span class="cosmic-num" id="cd-mins">00</span>
+              <span class="cosmic-label">Phút</span>
+            </div>
+            <span class="cosmic-star-sep" aria-hidden="true">✦</span>
+            <div class="cosmic-unit">
+              <span class="cosmic-num" id="cd-secs">00</span>
+              <span class="cosmic-label">Giây</span>
+            </div>
+          </div>
+
+          <!-- Tier 3: Separated Time & Venue Anchor -->
+          <div class="time-tier time-tier--anchor">
+            <span class="anchor-time" data-bind="event.displayTime">08:30 — 11:30</span>
+            <span class="anchor-venue" data-bind="event.venueName">Trường THPT Phan Huy Chú — Đống Đa</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         CHAPTER II — 5-POINT STAR PENTAGRAM STAGE (Scroll-to-Unfold + Floating Cosmic Info)
+         ===================================================== -->
+    <main id="chapter-stands" class="story-chapter chapter-stands chapter-stands--pentagram">
+      <div class="pentagram-sticky-stage">
+
+        <!-- 5-Vertex Star Arena + Constellation Tether + Borderless Floating Info -->
+        <div id="tarot-carousel-wrap" class="pentagram-wrap">
+          <div id="pentagram-stage-arena" class="pentagram-stage-arena" data-mode="overview">
+            <div id="tarot-carousel" class="tarot-carousel tarot-carousel--pentagram" role="region" aria-label="Ngôi sao 5 lá bài Stand"></div>
+
+            <!-- Suggestion #1: Glowing Constellation Tether SVG -->
+            <svg id="constellation-tether" class="constellation-tether" viewBox="0 0 220 40" preserveAspectRatio="none" aria-hidden="true">
+              <circle cx="8" cy="20" r="4" class="tether-node" />
+              <line x1="12" y1="20" x2="208" y2="20" class="tether-line" />
+              <circle cx="212" cy="20" r="3" class="tether-node" />
+            </svg>
+
+            <!-- Borderless Floating Stand Info directly over Deep Space -->
+            <aside id="floating-stand-info" class="floating-stand-info" aria-live="polite" hidden>
+              <div class="floating-info__head">
+                <span id="floating-info-eyebrow" class="spread-eyebrow"></span>
+                <span id="floating-info-rarity" class="spread-rarity-pill"></span>
+              </div>
+              <h3 id="floating-info-title" class="floating-info__title"></h3>
+              <p id="floating-info-lead" class="floating-info__lead"></p>
+              <div id="floating-info-body" class="floating-info__body"></div>
+            </aside>
+          </div>
+
+          <!-- Suggestion #4: Minimal Interactive Mini 5-Pointed Star Compass -->
+          <div class="carousel-controls pentagram-controls">
+            <div id="pentagram-compass" class="pentagram-compass" role="tablist" aria-label="La bàn ngôi sao 5 cánh"></div>
+          </div>
+        </div>
+
+        <!-- Quick-Read Editorial View -->
+        <section id="quick-read-view" class="quick-read-view" hidden aria-label="Chế độ đọc nhanh toàn bộ thiệp"></section>
+      </div>
+    </main>
+
+    <!-- =====================================================
+         CHAPTER III — EPILOGUE (3D Memory DISC GLB + Selectable VIP Pass PNG)
+         ===================================================== -->
+    <section id="chapter-epilogue" class="story-chapter chapter-epilogue" aria-labelledby="vip-heading">
+      <span class="chapter-watermark chapter-watermark--left" aria-hidden="true">III</span>
+      <div class="floating-copy floating-copy--editorial-left" style="margin-bottom:26px;">
+        <p class="chapter-eyebrow" data-bind="storytelling.chapter3Title" translate="no">CHAPTER III · TO BE CONTINUED</p>
+        <div class="editorial-rule" aria-hidden="true"></div>
+        <h2 id="vip-heading" class="chapter-title float-text">STAND PASS K28</h2>
+        <p class="chapter-lead" data-bind="storytelling.chapter3Lead">
+          Chọn Stand đồng hành cùng bạn và lưu lại tấm vé Stand Pass K28.
+        </p>
+      </div>
+
+      <div id="secret-vip-wrap" class="secret-vip-wrap secret-vip-wrap--floating">
+        <div class="secret-vip-grid secret-vip-grid--floating">
+          <div class="vip-preview-col">
+            <canvas id="vip-pass-canvas" class="vip-canvas" width="960" height="520" aria-label="Thẻ Stand Pass khách mời"></canvas>
+          </div>
+
+          <div class="vip-controls">
+            <div class="to-be-continued-badge" aria-hidden="true">
+              <svg width="210" height="36" viewBox="0 0 210 36">
+                <path d="M2 4 H182 L206 18 L182 32 H2 L12 18 Z" fill="#E8C56E" stroke="#08070D" stroke-width="2" />
+                <text x="24" y="23" fill="#12101A" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" letter-spacing="1.2">
+                  TO BE CONTINUED ▸
+                </text>
+              </svg>
+            </div>
+
+            <p class="vip-label">Chọn Stand in trên thẻ của bạn:</p>
+            <div id="vip-stand-picker" class="vip-stand-picker" role="radiogroup" aria-label="Chọn Stand cho thẻ VIP"></div>
+
+            <div class="vip-form-inline">
+              <label for="vip-guest-name" class="sr-only">Tên trên thẻ VIP</label>
+              <input
+                id="vip-guest-name"
+                type="text"
+                class="form-input form-input--underline"
+                placeholder="Nhập tên hoặc biệt danh của bạn…"
+                maxlength="40"
+              />
+              <button type="button" id="btn-download-vip" class="btn btn--primary" data-cursor-lock>
+                <span>Tải thẻ PNG</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <span data-bind="host.motto">A3K28 · THPT Phan Huy Chú — Đống Đa · Lễ Kỷ Yếu 2026</span>
+      <button type="button" id="btn-copy-link" class="btn btn--ghost btn--sm" data-cursor-lock>
+        <span>Sao chép link thiệp</span>
+      </button>
+    </footer>
+  </div>
+
+  <script type="module" src="./src/js/main.js"></script>
+</body>
+</html>

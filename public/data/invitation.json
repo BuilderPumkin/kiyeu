@@ -1,0 +1,212 @@
+{
+  "_comment": "Cấu hình nội dung Thiệp Tarot Kỷ Yếu K28 — Ngô Quang Thành Hưng (A3K28).",
+  "meta": {
+    "pageTitle": "Thiệp Tarot Kỷ Yếu K28 — Ngô Quang Thành Hưng",
+    "badge": "ARCANA DECK // K28",
+    "subtitle": "THIỆP MỜI LỄ KỶ YẾU A3K28"
+  },
+  "storytelling": {
+    "prologueTitle": "CHAPTER 00 · PROLOGUE",
+    "prologueLine": "Ba năm một khoảnh khắc · 5 linh hồn sắp thức tỉnh.",
+    "chapter1Title": "CHAPTER I · THE CONVERGENCE",
+    "chapter1Lead": "Thời gian dần chậm lại trước cột mốc cuối cùng của niên khóa A3K28.",
+    "chapter2Title": "CHAPTER II · STAND ARCHIVE",
+    "chapter2Lead": "Xoay vòng định mệnh, chạm lá bài giữa để khai mở 5 Stand huyền thoại.",
+    "chapter3Title": "CHAPTER III · TO BE CONTINUED",
+    "chapter3Lead": "Chọn Stand đồng hành cùng bạn và lưu lại tấm vé Stand Pass K28."
+  },
+  "host": {
+    "name": "Ngô Quang Thành Hưng",
+    "className": "A3K28 · THPT Phan Huy Chú — Đống Đa",
+    "motto": "A3K28 · THPT Phan Huy Chú — Đống Đa · Lễ Kỷ Yếu 2026"
+  },
+  "event": {
+    "isoDate": "2026-12-27T08:30:00+07:00",
+    "displayDate": "Chủ Nhật, 27\u00A0Tháng\u00A012,\u00A02026",
+    "displayTime": "08:30 — 11:30",
+    "venueName": "Trường THPT Phan Huy Chú — Đống Đa",
+    "venueAddress": "34 Ngõ 49 Huỳnh Thúc Kháng, Láng Hạ, Đống Đa, Hà Nội",
+    "coordinates": "21.0166° N · 105.8096° E",
+    "mapUrl": "https://maps.google.com/?q=Truong+THPT+Phan+Huy+Chu+Dong+Da,+34+Ngo+49+Huynh+Thuc+Khang,+Dong+Da,+Ha+Noi",
+    "calendarTitle": "Lễ Kỷ Yếu K28 — Ngô Quang Thành Hưng (A3K28)",
+    "calendarLocation": "Trường THPT Phan Huy Chú - Đống Đa, 34 Ngõ 49 Huỳnh Thúc Kháng, Đống Đa, Hà Nội",
+    "calendarDetails": "Thiệp mời tham dự Lễ Kỷ Yếu A3K28 cùng Ngô Quang Thành Hưng."
+  },
+  "cards": [
+    {
+      "id": "the-world-over-heaven",
+      "roman": "I",
+      "arcana": "THE WORLD OVER HEAVEN",
+      "titleEn": "TIMELINE",
+      "subtitleEn": "Dec 27 · 08:30 – 11:30",
+      "accentHex": "#E8C56E",
+      "accentGlow": "rgba(232, 197, 110, 0.42)",
+      "rarityCode": "OH",
+      "rarityName": "OVER HEAVEN",
+      "rarityDesc": "Cấp bậc Thực Tại Tối Thượng · Ghi đè dòng thời gian",
+      "charScale": 1.04,
+      "charOffsetY": 0,
+      "characterName": "The World Over Heaven",
+      "characterImg": "./images/characters/twoh.webp",
+      "sfxText": "ゴゴゴ",
+      "lead": "Four key moments on Sunday morning, Dec 27, 2026."
+    },
+    {
+      "id": "star-platinum-requiem",
+      "roman": "II",
+      "arcana": "STAR PLATINUM REQUIEM",
+      "titleEn": "VENUE & MAP",
+      "subtitleEn": "Phan Huy Chu High School",
+      "accentHex": "#FF7A1A",
+      "accentGlow": "rgba(255, 122, 26, 0.44)",
+      "rarityCode": "REQ",
+      "rarityName": "REQUIEM",
+      "rarityDesc": "Cấp bậc Vượt Ngưỡng Mũi Tên · Ý chí bất khuất",
+      "charScale": 1.15,
+      "charOffsetY": -6,
+      "characterName": "Star Platinum Requiem",
+      "characterImg": "./images/characters/sp-requiem-orange.webp",
+      "sfxText": "オラオラ",
+      "lead": "34 Lane 49 Huynh Thuc Khang, Dong Da, Hanoi."
+    },
+    {
+      "id": "silver-chariot-requiem",
+      "roman": "III",
+      "arcana": "SILVER CHARIOT REQUIEM",
+      "titleEn": "DRESS CODE",
+      "subtitleEn": "White · Black · Beige · Silver",
+      "accentHex": "#E2E8F0",
+      "accentGlow": "rgba(226, 232, 240, 0.36)",
+      "rarityCode": "REQ",
+      "rarityName": "REQUIEM",
+      "rarityDesc": "Cấp bậc Bóng Tối Linh Hồn · Thức tỉnh vô thức",
+      "charScale": 1.04,
+      "charOffsetY": 0,
+      "characterName": "Silver Chariot Requiem",
+      "characterImg": "./images/characters/chariot-requiem.webp",
+      "sfxText": "ドドーン!",
+      "lead": "Stick to monochrome & metallic tones for clean group photos."
+    },
+    {
+      "id": "wonder-of-u",
+      "roman": "IV",
+      "arcana": "WONDER OF U",
+      "titleEn": "STAND STATS",
+      "subtitleEn": "Host Profile · A3K28",
+      "accentHex": "#F27D8F",
+      "accentGlow": "rgba(242, 125, 143, 0.42)",
+      "rarityCode": "CAL",
+      "rarityName": "CALAMITY",
+      "rarityDesc": "Cấp bậc Dòng Chảy Tai Ương · Quy luật bất khả kháng",
+      "charScale": 1.03,
+      "charOffsetY": 2,
+      "characterName": "Wonder of U",
+      "characterImg": "./images/characters/wonder-of-u.webp",
+      "sfxText": "ゴゴ",
+      "lead": "Catch The Memory — 6 core stats of Ngo Quang Thanh Hung."
+    },
+    {
+      "id": "made-in-heaven",
+      "roman": "V",
+      "arcana": "MADE IN HEAVEN",
+      "titleEn": "ĐĂNG KÍ ĐI ANH EM",
+      "subtitleEn": "RSVP & Guestbook",
+      "accentHex": "#5CE1E6",
+      "accentGlow": "rgba(92, 225, 230, 0.42)",
+      "rarityCode": "HV",
+      "rarityName": "HEAVEN",
+      "rarityDesc": "Cấp bậc Gia Tốc Vũ Trụ · Khởi đầu kỷ nguyên mới",
+      "charScale": 1.1,
+      "charOffsetY": -4,
+      "characterName": "Made in Heaven",
+      "characterImg": "./images/characters/made-in-heaven.webp",
+      "sfxText": "加速!",
+      "lead": "Xác nhận tham dự trước 22/12/2026 và để lại lời nhắn nhé."
+    }
+  ],
+  "schedule": {
+    "items": [
+      {
+        "time": "08:30",
+        "title": "Arrival & Check-in",
+        "desc": "Meet up at the main schoolyard."
+      },
+      {
+        "time": "09:15",
+        "title": "Class A3K28 Photo",
+        "desc": "Group portraits with teachers and classmates."
+      },
+      {
+        "time": "10:00",
+        "title": "Solo Shots & Friends",
+        "desc": "Free photo session and JoJo poses together."
+      },
+      {
+        "time": "11:00",
+        "title": "Farewell & Wishes",
+        "desc": "Wrap up K28 memories before closing."
+      }
+    ]
+  },
+  "dressCode": {
+    "summary": "Recommended outfit palette: White, Black, Beige, or Silver.",
+    "swatches": [
+      { "name": "White", "hex": "#F2F0EA", "role": "Primary" },
+      { "name": "Black", "hex": "#14141C", "role": "Primary" },
+      { "name": "Beige", "hex": "#D8C7A8", "role": "Warm Tone" },
+      { "name": "Silver", "hex": "#C0C5CE", "role": "Accent" }
+    ]
+  },
+  "standProfile": {
+    "standName": "CATCH THE MEMORY",
+    "standMaster": "Ngo Quang Thanh Hung",
+    "stats": [
+      {
+        "label": "Potential",
+        "shortLabel": "Potential",
+        "rank": "∞",
+        "value": 99,
+        "note": "Unlimited paths ahead after graduation."
+      },
+      {
+        "label": "Deadline",
+        "shortLabel": "Deadline",
+        "rank": "S",
+        "value": 97,
+        "note": "Ships right before the event horizon."
+      },
+      {
+        "label": "AI BIQ",
+        "shortLabel": "AI BIQ",
+        "rank": "A",
+        "value": 91,
+        "note": "Fast synthesis with occasional sign-flip hallucinations."
+      },
+      {
+        "label": "Math",
+        "shortLabel": "Math",
+        "rank": "S+",
+        "value": 99,
+        "note": "Peak calculation precision."
+      },
+      {
+        "label": "Physics",
+        "shortLabel": "Physics",
+        "rank": "A+",
+        "value": 93,
+        "note": "Solid mechanics and simulation sense."
+      },
+      {
+        "label": "English",
+        "shortLabel": "English",
+        "rank": "D",
+        "value": 38,
+        "note": "Still buffing this stat."
+      }
+    ]
+  },
+  "rsvp": {
+    "deadline": "22/12/2026",
+    "webhookUrl": ""
+  }
+}

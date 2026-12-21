@@ -1,0 +1,78 @@
+/* =========================================================
+   DESIGN TOKENS — Dark Tarot × JoJo Manga Editorial Palette
+   Compliant with BASE-07, BASE-08, BASE-11, BASE-12, UI-11
+   Zero pure #000000 or pure #FFFFFF on content surfaces
+   ========================================================= */
+:root {
+  /* Elevation Surfaces */
+  --bg-void: #0B0A12;
+  --surface-dp0: #11101B;
+  --surface-dp1: #181626;
+  --surface-dp2: #201D32;
+  --surface-dp3: #2A2640;
+  --surface-scrim: rgba(13, 12, 22, 0.88);
+  --surface-modal: rgba(17, 16, 27, 0.96);
+
+  /* Text Inks (calibrated for WCAG 2.2 AA >= 4.5:1 on dp0..dp3) */
+  --ink-primary: #EFECE6;
+  --ink-secondary: #C2C0D4;
+  --ink-muted: #A8A6C2;
+  --ink-on-accent: #12101A;
+
+  /* Dark Tarot Accents (desaturated 15% for dark-mode comfort) */
+  --tarot-gold: #E8C56E;
+  --tarot-gold-bright: #F4D88C;
+  --tarot-gold-dim: rgba(232, 197, 110, 0.22);
+  --tarot-amethyst: #A78BFA;
+  --tarot-amethyst-dim: rgba(167, 139, 250, 0.22);
+  --tarot-cyan: #5CE1E6;
+  --tarot-crimson: #F27D8F;
+  --tarot-emerald: #6EE7B7;
+
+  /* Active Card Accent (overridden per card via inline custom properties) */
+  --card-accent: var(--tarot-gold);
+  --card-accent-glow: var(--tarot-gold-dim);
+
+  /* Borders, Halftone & Semantic Status */
+  --border-subtle: rgba(194, 192, 212, 0.18);
+  --border-gold: rgba(232, 197, 110, 0.42);
+  --border-strong: rgba(232, 197, 110, 0.72);
+  --ink-line: #08070D;
+  --color-focus: #F4D88C;
+  --color-error: #F28B82;
+  --color-error-bg: rgba(242, 139, 130, 0.14);
+  --color-success: #6EE7B7;
+  --color-success-bg: rgba(110, 231, 183, 0.14);
+
+  /* Typography (Full Vietnamese Unicode support) */
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  /* Type Scale */
+  --text-xs: 0.8125rem;
+  --text-sm: 0.9375rem;
+  --text-base: 1rem;
+  --text-lg: clamp(1.125rem, 1.05rem + 0.35vw, 1.25rem);
+  --text-xl: clamp(1.45rem, 1.18rem + 1.05vw, 2.05rem);
+  --text-hero: clamp(1.85rem, 1.35rem + 2.2vw, 3.25rem);
+
+  /* 8dp Spacing Scale */
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-5: 40px;
+  --space-6: 48px;
+  --space-8: 64px;
+
+  /* Motion */
+  --ease-emphasized: cubic-bezier(0.2, 0, 0, 1);
+  --duration-fast: 180ms;
+  --duration-med: 320ms;
+  --duration-slow: 600ms;
+
+  --container-max: 1180px;
+  --spread-max: 780px;
+  --shadow-tarot: 0 22px 48px rgba(4, 3, 10, 0.65);
+}
