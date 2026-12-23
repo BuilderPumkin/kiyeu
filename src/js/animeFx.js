@@ -356,6 +356,42 @@ export function createAnimeFx() {
     }
   }
 
+  function playTimeStop() {
+    const ctx = ensureAudio();
+    if (!ctx) return;
+    const now = ctx.currentTime;
+
+    // Sub-bass downward sweep (classic Time Stop drop)
+    const sub = ctx.createOscillator();
+    const subGain = ctx.createGain();
+    sub.type = 'sawtooth';
+    sub.frequency.setValueAtTime(140, now);
+    sub.frequency.exponentialRampToValueAtTime(36, now + 0.55);
+    const lp = ctx.createBiquadFilter();
+    lp.type = 'lowpass';
+    lp.frequency.setValueAtTime(420, now);
+    lp.frequency.exponentialRampToValueAtTime(90, now + 0.55);
+    subGain.gain.setValueAtTime(0.001, now);
+    subGain.gain.linearRampToValueAtTime(0.18, now + 0.03);
+    subGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.62);
+    sub.connect(lp).connect(subGain).connect(ctx.destination);
+    sub.start(now);
+    sub.stop(now + 0.65);
+
+    // Crisp descending clock tick
+    const tick = ctx.createOscillator();
+    const tickGain = ctx.createGain();
+    tick.type = 'triangle';
+    tick.frequency.setValueAtTime(640, now);
+    tick.frequency.exponentialRampToValueAtTime(220, now + 0.14);
+    tickGain.gain.setValueAtTime(0.001, now);
+    tickGain.gain.exponentialRampToValueAtTime(0.12, now + 0.008);
+    tickGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.18);
+    tick.connect(tickGain).connect(ctx.destination);
+    tick.start(now);
+    tick.stop(now + 0.2);
+  }
+
   function triggerCelebrationBurst() {
     playUnlockChime();
     fireParticleBurst('#E8C56E', 52, 0.56);
@@ -367,6 +403,8 @@ export function createAnimeFx() {
     },
     playCarouselTick,
     playRarityPing,
+    playUnlockChime,
+    playTimeStop,
     triggerSummonBurst,
     triggerCelebrationBurst,
   };

@@ -1,0 +1,7 @@
+{
+  "python.analysis.exclude": ["3d-pipeline/blender/scripts/**"],
+  "files.associations": {
+    "*.gs": "javascript"
+  },
+  "css.lint.unknownAtRules": "ignore"
+}

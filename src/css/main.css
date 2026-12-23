@@ -862,38 +862,6 @@ body.has-reticle-cursor textarea {
   }
 }
 
-.countdown--editorial {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(64px, 112px));
-  justify-content: flex-start;
-  gap: 0;
-  margin: 14px 0 22px;
-  border-top: 1px solid rgba(232, 197, 110, 0.24);
-  border-bottom: 1px solid rgba(232, 197, 110, 0.24);
-  background: rgba(6, 6, 11, 0.42);
-  backdrop-filter: blur(8px);
-}
-
-.countdown--editorial .countdown__unit {
-  padding: 16px 14px;
-  background: transparent;
-  backdrop-filter: none;
-  border: none;
-  border-right: 1px solid rgba(232, 197, 110, 0.2);
-  text-align: left;
-}
-
-.countdown--editorial .countdown__unit:last-child {
-  border-right: none;
-}
-
-.countdown--editorial .countdown__num {
-  font-size: clamp(1.85rem, 1.35rem + 1.25vw, 2.65rem);
-  color: var(--tarot-gold-bright);
-  line-height: 1.05;
-  font-variant-numeric: tabular-nums;
-}
-
 @media (max-width: 900px) {
   .floating-copy--editorial-left,
   .floating-copy--editorial-right {
@@ -902,27 +870,10 @@ body.has-reticle-cursor textarea {
     background: radial-gradient(ellipse at center, rgba(6, 6, 11, 0.78) 0%, rgba(6, 6, 11, 0) 80%);
   }
 
-  .countdown--editorial {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-
-  .countdown--editorial .countdown__unit {
-    padding: 12px 8px;
-    text-align: center;
-  }
-
   .chapter-watermark {
     font-size: clamp(5rem, 22vw, 9rem);
     opacity: 0.04;
   }
-}
-
-.countdown--floating {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(68px, 104px));
-  justify-content: center;
-  gap: 12px;
-  margin: 10px auto 20px;
 }
 
 .countdown__unit {
@@ -1192,30 +1143,39 @@ body.has-reticle-cursor textarea {
   z-index: 1;
 }
 
-/* Holographic Foil Sheen following cursor --px / --py */
+/* Prismatic Holographic Foil Sheen following cursor or gyroscope --px / --py */
 .card-foil {
   position: absolute;
-  inset: -20%;
+  inset: -24%;
   pointer-events: none;
   z-index: 2;
   opacity: 0;
   background: linear-gradient(
     118deg,
-    transparent 24%,
-    rgba(255, 255, 255, 0.14) 38%,
-    rgba(232, 197, 110, 0.24) 47%,
-    rgba(167, 139, 250, 0.22) 55%,
-    rgba(92, 225, 230, 0.16) 62%,
-    transparent 76%
+    transparent 18%,
+    rgba(255, 255, 255, 0.16) 32%,
+    rgba(232, 197, 110, 0.30) 42%,
+    rgba(242, 125, 143, 0.22) 50%,
+    rgba(167, 139, 250, 0.26) 57%,
+    rgba(92, 225, 230, 0.24) 64%,
+    transparent 80%
   );
-  transform: translate3d(calc(var(--px, 0) * 24%), calc(var(--py, 0) * 14%), 0);
+  background-size: 180% 180%;
+  background-position: calc(50% + var(--px, 0) * 38%) calc(50% + var(--py, 0) * 38%);
+  transform: translate3d(calc(var(--px, 0) * 18%), calc(var(--py, 0) * 12%), 0);
   mix-blend-mode: screen;
-  transition: opacity 220ms ease;
+  transition: opacity 240ms ease;
 }
 
 .tarot-card.is-flipped[data-offset="0"]:hover .card-foil,
 .spread-card-shell:hover .card-foil {
-  opacity: 0.92;
+  opacity: 0.96;
+}
+
+@media (pointer: coarse) {
+  .tarot-card.is-flipped[data-offset="0"] .card-foil {
+    opacity: 0.48;
+  }
 }
 
 .card-frame__top {
@@ -2542,32 +2502,6 @@ body.has-reticle-cursor textarea {
   opacity: 0.42;
 }
 
-.pentagram-header {
-  position: relative;
-  z-index: 30;
-  flex: 0 0 auto;
-  flex-direction: row !important;
-  align-items: center !important;
-  justify-content: space-between !important;
-  transition: opacity 0.35s ease;
-}
-
-.pentagram-header .floating-copy--compact .chapter-title {
-  font-size: clamp(1.15rem, 0.95rem + 0.6vw, 1.55rem);
-  margin: 0;
-}
-
-.pentagram-header .deck-progress-bar {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.pentagram-sticky-stage:has([data-mode="focus"]) .pentagram-header .chapter-title {
-  font-size: clamp(1rem, 0.9rem + 0.4vw, 1.25rem);
-  opacity: 0.78;
-}
-
 .pentagram-wrap {
   position: relative;
   z-index: 6;
@@ -3126,4 +3060,75 @@ body.has-reticle-cursor textarea {
   font-weight: 700;
   color: var(--tarot-gold-bright);
   text-shadow: 0 0 22px rgba(232, 197, 110, 0.45);
+}
+
+/* =========================================================
+   UPGRADES: Personalized Welcome, Time Stop, Gacha Stand Pass
+   ========================================================= */
+.guest-welcome-pill {
+  display: inline-flex;
+  align-items: center;
+  margin: 0 0 14px;
+  padding: 6px 14px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+  color: var(--tarot-gold-bright);
+  background: rgba(232, 197, 110, 0.12);
+  border: 1px solid rgba(232, 197, 110, 0.45);
+  border-radius: 999px;
+  box-shadow: 0 0 18px rgba(232, 197, 110, 0.18);
+}
+
+#countdown-cosmic {
+  cursor: pointer;
+  transition: filter 0.3s ease, transform 0.2s ease;
+}
+
+#countdown-cosmic:active {
+  transform: scale(0.985);
+}
+
+.timestop-toast {
+  margin: 0 0 8px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--tarot-gold-bright);
+  text-shadow: 0 0 18px rgba(232, 197, 110, 0.75);
+}
+
+body.is-time-stopped .ripple-canvas,
+body.is-time-stopped .world-3d-canvas {
+  filter: saturate(0.22) contrast(1.18) brightness(0.92);
+  transition: filter 0.28s ease;
+}
+
+body.is-time-stopped #countdown-cosmic .cosmic-num {
+  color: #fff6dc;
+  text-shadow: 0 0 24px rgba(232, 197, 110, 0.9);
+}
+
+.vip-label-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.vip-label-row .vip-label {
+  margin: 0;
+}
+
+.vip-stand-fortune {
+  margin: 4px 0 10px;
+  padding: 8px 12px;
+  font-size: var(--text-xs);
+  line-height: 1.5;
+  color: var(--tarot-gold-bright);
+  border-left: 2px solid var(--tarot-gold);
+  background: rgba(232, 197, 110, 0.08);
 }

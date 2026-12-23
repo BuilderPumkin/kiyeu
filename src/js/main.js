@@ -64,9 +64,12 @@ async function bootstrap() {
     world3d?.triggerSummonShockwave(accentHex);
   });
 
+  const urlGuestName = (new URLSearchParams(window.location.search).get('name') || '').trim().slice(0, 40);
+
   let deckController = null;
   const rsvpService = createRsvpService(invitationData.rsvp, {
     animeFx,
+    initialGuestName: urlGuestName,
     onGuestSubmitted: (entry) => {
       deckController?.unlockVipPass(entry.name);
     },
@@ -80,6 +83,7 @@ async function bootstrap() {
     animeFx,
     rsvpService,
     world3d,
+    initialGuestName: urlGuestName,
   });
 
   // [OVERRIDE: UI-14] Always run user-initiated 3D scroll storytelling & Option B card VFX

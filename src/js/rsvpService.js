@@ -39,7 +39,7 @@ function mergeEntries(remote, local) {
 /**
  * Shared RSVP & Google Sheets Webhook Manager (Zero dev-debug leakage in UI)
  */
-export function createRsvpService(rsvpConfig, { onGuestSubmitted, onViewVip, animeFx }) {
+export function createRsvpService(rsvpConfig, { onGuestSubmitted, onViewVip, animeFx, initialGuestName = '' }) {
   const webhookUrl = (rsvpConfig?.webhookUrl || '').trim();
   let entries = loadLocalEntries();
   let syncState = webhookUrl ? 'syncing' : 'local';
@@ -209,6 +209,7 @@ export function createRsvpService(rsvpConfig, { onGuestSubmitted, onViewVip, ani
     renderList();
 
     const nameInput = form.querySelector(`#${uid}-name`);
+    if (initialGuestName && !nameInput.value) nameInput.value = initialGuestName;
     const nameErr = form.querySelector(`#${uid}-err`);
     const guestsField = form.querySelector('.form-field--guests');
     const guestsSelect = form.querySelector(`#${uid}-guests`);

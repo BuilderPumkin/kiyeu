@@ -348,6 +348,7 @@ export function initWorld3D(options = {}) {
   window.addEventListener('resize', onResize, { passive: true });
 
   let reduced = false;
+  let timeFrozen = false;
   let rafId = 0;
   let disposed = false;
   let lastTime = performance.now();
@@ -362,7 +363,7 @@ export function initWorld3D(options = {}) {
 
     const dt = Math.min((now - lastTime) * 0.001, 0.05);
     lastTime = now;
-    if (!reduced) elapsed += dt;
+    if (!reduced && !timeFrozen) elapsed += dt;
 
     // Smooth pointer parallax
     smoothPX += (pointerX - smoothPX) * Math.min(1, dt * 4.5);
@@ -393,7 +394,7 @@ export function initWorld3D(options = {}) {
 
     // Warp dust particles continuously along Z as user scrolls through deep space
     const posAttr = dustGeo.getAttribute('position');
-    const dustShift = (smoothVel * 0.015 + 0.08 * dt) * (reduced ? 0 : 1);
+    const dustShift = (smoothVel * 0.015 + 0.08 * dt) * (reduced || timeFrozen ? 0 : 1);
     for (let i = 0; i < dustCount; i++) {
       let z = posAttr.array[i * 3 + 2] + dustShift;
       if (z > 8) z -= 22;
@@ -408,7 +409,7 @@ export function initWorld3D(options = {}) {
     arcaneSpinCurrent += (arcaneSpinTarget - arcaneSpinCurrent) * spinEase;
 
     // Apply all 5 model slots with gentle idle levitation + scroll-driven clockwork speed
-    const idleMult = reduced ? 0 : 1;
+    const idleMult = reduced || timeFrozen ? 0 : 1;
     const gearMult = 1 + velBoost * 2.2;
     Object.keys(MODEL_PATHS).forEach((key, idx) => {
       const group = slots[key];
@@ -438,7 +439,7 @@ export function initWorld3D(options = {}) {
           t.ry + Math.sin(elapsed * 0.55) * 0.14 * idleMult,
           t.rz
         );
-        if (!reduced) {
+        if (!reduced && !timeFrozen) {
           if (clockSubParts.outerRing) clockSubParts.outerRing.rotation.z += dt * 0.08 * gearMult;
           if (clockSubParts.midRing) clockSubParts.midRing.rotation.z -= dt * 0.14 * gearMult;
           if (clockSubParts.innerGimbal) clockSubParts.innerGimbal.rotation.y += dt * 0.48 * gearMult;
@@ -541,6 +542,9 @@ export function initWorld3D(options = {}) {
     },
     setReduced(nextReduced) {
       reduced = Boolean(nextReduced);
+    },
+    setTimeFrozen(flag) {
+      timeFrozen = Boolean(flag);
     },
     setStaticChapter(chapterIdx) {
       if (!reduced) return;

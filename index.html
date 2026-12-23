@@ -149,6 +149,7 @@
       <div class="story-sticky-stage">
         <span class="chapter-watermark chapter-watermark--left" aria-hidden="true">00</span>
         <div class="floating-copy floating-copy--editorial-left">
+          <p id="guest-welcome-pill" class="guest-welcome-pill" hidden></p>
           <p class="chapter-eyebrow" data-bind="storytelling.prologueTitle" translate="no">CHAPTER 00 · PROLOGUE</p>
           <div class="editorial-rule" aria-hidden="true"></div>
           <h1 class="hero-title float-text">LỄ KỶ YẾU NIÊN KHÓA K28</h1>
@@ -186,7 +187,7 @@
           </div>
 
           <!-- Tier 2: Open Borderless Countdown (separated by golden star dots) -->
-          <div class="time-tier countdown--cosmic" id="countdown-cosmic" aria-label="Đếm ngược tới lễ kỷ yếu">
+          <div class="time-tier countdown--cosmic" id="countdown-cosmic" aria-label="Đếm ngược tới lễ kỷ yếu" title="Nhấn thử để kích hoạt bí mật thời gian" data-cursor-lock>
             <div class="cosmic-unit">
               <span class="cosmic-num" id="cd-days">00</span>
               <span class="cosmic-label">Ngày</span>
@@ -210,6 +211,7 @@
 
           <!-- Tier 3: Separated Time & Venue Anchor -->
           <div class="time-tier time-tier--anchor">
+            <p id="timestop-toast" class="timestop-toast" role="status" aria-live="polite" hidden>「THE WORLD」— Thời gian ngưng đọng</p>
             <span class="anchor-time" data-bind="event.displayTime">08:30 — 11:30</span>
             <span class="anchor-venue" data-bind="event.venueName">Trường THPT Phan Huy Chú — Đống Đa</span>
           </div>
@@ -293,7 +295,13 @@
               </svg>
             </div>
 
-            <p class="vip-label">Chọn Stand in trên thẻ của bạn:</p>
+            <div class="vip-label-row">
+              <p class="vip-label">Chọn Stand in trên thẻ của bạn:</p>
+              <button type="button" id="btn-gacha-stand" class="btn btn--ghost btn--sm" data-cursor-lock>
+                <span>✦ Triệu hồi ngẫu nhiên</span>
+              </button>
+            </div>
+            <p id="vip-stand-fortune" class="vip-stand-fortune" aria-live="polite" hidden></p>
             <div id="vip-stand-picker" class="vip-stand-picker" role="radiogroup" aria-label="Chọn Stand cho thẻ VIP"></div>
 
             <div class="vip-form-inline">

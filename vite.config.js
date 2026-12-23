@@ -17,11 +17,13 @@ export default defineConfig({
     emptyOutDir: true,
     target: 'esnext',
     assetsInlineLimit: 4096,
+    chunkSizeWarningLimit: 700,
     rollupOptions: {
       output: {
-        manualChunks: {
-          'gsap-vendor': ['gsap'],
-          'three-vendor': ['three'],
+        manualChunks(id) {
+          if (id.includes('node_modules/three/examples/jsm')) return 'three-addons';
+          if (id.includes('node_modules/three')) return 'three-vendor';
+          if (id.includes('node_modules/gsap')) return 'gsap-vendor';
         },
       },
     },

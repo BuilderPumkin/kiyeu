@@ -29,13 +29,14 @@ function saveFlippedSet(set) {
  * - Includes: Constellation Tether SVG, Dynamic Atmosphere Nebula Glow,
  *   Overview Toggle, Interactive Mini Pentagram Compass, & 5-Stand VIP Pass PNG.
  */
-export function initTarotDeck({ data, animeFx, rsvpService, world3d }) {
+export function initTarotDeck({ data, animeFx, rsvpService, world3d, initialGuestName = '' }) {
   const carouselWrapEl = document.getElementById('tarot-carousel-wrap');
   const stageArenaEl = document.getElementById('pentagram-stage-arena');
   const carouselEl = document.getElementById('tarot-carousel');
   const compassEl = document.getElementById('pentagram-compass');
   const mobileNavEl = document.getElementById('mobile-stand-nav');
   const atmosphereEl = document.getElementById('stand-atmosphere-glow');
+  const welcomePillEl = document.getElementById('guest-welcome-pill');
 
   // Borderless Floating Stand Info (directly over deep space!)
   const floatingInfoEl = document.getElementById('floating-stand-info');
@@ -57,6 +58,8 @@ export function initTarotDeck({ data, animeFx, rsvpService, world3d }) {
   const vipCanvas = document.getElementById('vip-pass-canvas');
   const vipDownloadBtn = document.getElementById('btn-download-vip');
   const vipStatusEl = document.getElementById('vip-download-status');
+  const vipGachaBtn = document.getElementById('btn-gacha-stand');
+  const vipFortuneEl = document.getElementById('vip-stand-fortune');
 
   const cards = Array.isArray(data?.cards) ? data.cards : [];
   const flippedSet = loadFlippedSet();
@@ -103,7 +106,54 @@ export function initTarotDeck({ data, animeFx, rsvpService, world3d }) {
     return `https://calendar.google.com/calendar/render?${params.toString()}`;
   };
 
-  startCountdown(data.event?.isoDate);
+  if (initialGuestName) {
+    if (welcomePillEl) {
+      welcomePillEl.textContent = `✦ Thiệp mời dành riêng cho ${initialGuestName} · A3K28 ✦`;
+      welcomePillEl.hidden = false;
+    }
+    if (vipNameInput) vipNameInput.value = initialGuestName;
+  }
+
+  const downloadIcsFile = () => {
+    const start = new Date(data.event?.isoDate || '');
+    if (Number.isNaN(start.getTime())) return;
+    const end = new Date(start.getTime() + 3 * 3600 * 1000);
+    const fmt = (d) => d.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+    const esc = (s) => String(s || '').replace(/([,;\\])/g, '\\$1').replace(/\n/g, '\\n');
+    const ics = [
+      'BEGIN:VCALENDAR',
+      'VERSION:2.0',
+      'PRODID:-//A3K28//Thiep Tarot Ky Yeu K28//VI',
+      'CALSCALE:GREGORIAN',
+      'METHOD:PUBLISH',
+      'BEGIN:VEVENT',
+      `UID:k28-ky-yeu-${start.getTime()}@builderpumkin.github.io`,
+      `DTSTAMP:${fmt(new Date())}`,
+      `DTSTART:${fmt(start)}`,
+      `DTEND:${fmt(end)}`,
+      `SUMMARY:${esc(data.event?.calendarTitle || 'Lễ Kỷ Yếu K28 — Ngô Quang Thành Hưng')}`,
+      `LOCATION:${esc(data.event?.calendarLocation || data.event?.venueAddress || '')}`,
+      `DESCRIPTION:${esc(data.event?.calendarDetails || '')}`,
+      'BEGIN:VALARM',
+      'TRIGGER:-PT60M',
+      'ACTION:DISPLAY',
+      'DESCRIPTION:Sắp đến giờ Lễ Kỷ Yếu A3K28!',
+      'END:VALARM',
+      'END:VEVENT',
+      'END:VCALENDAR',
+    ].join('\r\n');
+    const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'Le-Ky-Yeu-K28.ics';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 4000);
+  };
+
+  startCountdown(data.event?.isoDate, { animeFx, world3d });
   setupCopyLinkButton();
 
   // ---------------------------------------------------------
@@ -141,7 +191,8 @@ export function initTarotDeck({ data, animeFx, rsvpService, world3d }) {
         <p class="v-coords venue-cosmic__coords"></p>
         <div class="venue-actions">
           <a class="btn btn--primary btn--sm v-map" target="_blank" rel="noopener noreferrer" data-cursor-lock>Mở Google Maps</a>
-          <a class="btn btn--ghost btn--sm v-cal" target="_blank" rel="noopener noreferrer" data-cursor-lock>Thêm vào Lịch</a>
+          <a class="btn btn--ghost btn--sm v-cal" target="_blank" rel="noopener noreferrer" data-cursor-lock>Google Calendar</a>
+          <button type="button" class="btn btn--ghost btn--sm v-ics" data-cursor-lock>Lưu lịch (.ics)</button>
           <button type="button" class="btn btn--ghost btn--sm v-copy" data-cursor-lock>Sao chép địa chỉ</button>
         </div>
         <p class="copy-feedback v-fb" hidden role="status"></p>
@@ -151,6 +202,12 @@ export function initTarotDeck({ data, animeFx, rsvpService, world3d }) {
       box.querySelector('.v-coords').textContent = `${data.event?.displayTime || ''} · ${data.event?.coordinates || ''}`;
       box.querySelector('.v-map').href = data.event?.mapUrl || '#';
       box.querySelector('.v-cal').href = buildCalendarUrl();
+      box.querySelector('.v-ics').addEventListener('click', () => {
+        downloadIcsFile();
+        const fb = box.querySelector('.v-fb');
+        fb.textContent = '✓ Đã tải file lịch Le-Ky-Yeu-K28.ics — mở để thêm vào Apple/Google Calendar.';
+        fb.hidden = false;
+      });
       box.querySelector('.v-copy').addEventListener('click', async () => {
         const fb = box.querySelector('.v-fb');
         try {
@@ -749,7 +806,25 @@ export function initTarotDeck({ data, animeFx, rsvpService, world3d }) {
     syncPentagramLayout();
   }, { passive: true });
 
-  // Touch swipe navigation on mobile (<= 900px)
+  // Touch swipe navigation & gyroscope holographic foil tilt on mobile
+  if (window.matchMedia?.('(pointer: coarse)').matches && 'DeviceOrientationEvent' in window) {
+    window.addEventListener(
+      'deviceorientation',
+      (e) => {
+        if (isQuickRead || stageMode !== 'focus') return;
+        const activeEl = cachedCardEls[activeIdx];
+        if (!activeEl || !activeEl.classList.contains('is-flipped')) return;
+        const gamma = typeof e.gamma === 'number' ? e.gamma : 0;
+        const beta = typeof e.beta === 'number' ? e.beta - 45 : 0;
+        const px = Math.max(-1, Math.min(1, gamma / 30));
+        const py = Math.max(-1, Math.min(1, beta / 30));
+        activeEl.style.setProperty('--px', px.toFixed(3));
+        activeEl.style.setProperty('--py', py.toFixed(3));
+      },
+      { passive: true }
+    );
+  }
+
   if (carouselEl) {
     let swipeStartX = 0;
     let swipeStartY = 0;
@@ -1036,9 +1111,59 @@ export function initTarotDeck({ data, animeFx, rsvpService, world3d }) {
     }
   });
 
+  const STAND_FORTUNES = {
+    'the-world-over-heaven': 'Làm chủ thời gian: deadline nào rồi cũng khuất phục trước bạn.',
+    'star-platinum-requiem': 'Ý chí rực lửa: cứ thẳng tiến như thế, cơ hội lớn đang chờ phía trước!',
+    'silver-chariot-requiem': 'Điềm tĩnh & sắc bén: phong thái cực cuốn trong mọi khung hình kỷ yếu.',
+    'wonder-of-u': 'Quy luật bất bại: càng cố bắt kịp bạn, khó khăn càng tự rẽ lối.',
+    'made-in-heaven': 'Gia tốc bứt phá: mở ra chương mới rực rỡ ngay sau lễ tốt nghiệp!',
+  };
+
+  let gachaSpinning = false;
+  vipGachaBtn?.addEventListener('click', () => {
+    if (gachaSpinning || !cards.length || !vipPicker) return;
+    gachaSpinning = true;
+    vipGachaBtn.disabled = true;
+    const pills = [...vipPicker.querySelectorAll('.vip-stand-pill')];
+    const targetIdx = Math.floor(Math.random() * cards.length);
+    const totalSteps = 12 + targetIdx;
+    let step = 0;
+
+    const runStep = () => {
+      const idx = step % cards.length;
+      pills.forEach((p, i) => {
+        p.classList.toggle('is-selected', i === idx);
+        p.setAttribute('aria-checked', i === idx ? 'true' : 'false');
+      });
+      animeFx?.playCarouselTick();
+
+      if (step >= totalSteps) {
+        const chosen = cards[targetIdx];
+        selectedVipStandId = chosen.id;
+        animeFx?.triggerCelebrationBurst();
+        drawVipPass(vipNameInput?.value.trim() || '');
+        if (vipFortuneEl) {
+          const guest = vipNameInput?.value.trim();
+          const line = STAND_FORTUNES[chosen.id] || 'Một hành trình rực rỡ đang chờ phía trước!';
+          vipFortuneEl.textContent = `${guest ? `${guest} nhận được ` : 'Triệu hồi: '}${chosen.arcana} [${chosen.rarityCode}] — ${line}`;
+          vipFortuneEl.hidden = false;
+        }
+        gachaSpinning = false;
+        vipGachaBtn.disabled = false;
+        return;
+      }
+
+      step += 1;
+      const t = step / totalSteps;
+      const delay = Math.round(68 + t * t * 170);
+      window.setTimeout(runStep, delay);
+    };
+    runStep();
+  });
+
   renderCarousel();
   renderVipPicker();
-  drawVipPass('');
+  drawVipPass(initialGuestName || '');
 
   return {
     unlockVipPass,
@@ -1121,8 +1246,9 @@ function renderStandRadar(svg, pillsWrap, noteEl, standProfile) {
   }
 }
 
-function startCountdown(isoDate) {
+function startCountdown(isoDate, { animeFx, world3d } = {}) {
   const wrapEl = document.getElementById('countdown-cosmic');
+  const toastEl = document.getElementById('timestop-toast');
   const daysEl = document.getElementById('cd-days');
   const hoursEl = document.getElementById('cd-hours');
   const minsEl = document.getElementById('cd-mins');
@@ -1133,7 +1259,10 @@ function startCountdown(isoDate) {
 
   const pad = (v) => String(Math.max(0, v)).padStart(2, '0');
   let timer = 0;
+  let isTimeStopped = false;
+  let cooldownUntil = 0;
   const update = () => {
+    if (isTimeStopped) return;
     const diff = targetMs - Date.now();
     if (diff <= 0) {
       if (wrapEl) {
@@ -1157,6 +1286,24 @@ function startCountdown(isoDate) {
   if (targetMs > Date.now()) {
     timer = window.setInterval(update, 1000);
   }
+
+  // Easter egg: Click countdown to trigger subtle "THE WORLD" 1.5s Time Stop!
+  wrapEl?.addEventListener('click', () => {
+    if (isTimeStopped || Date.now() < cooldownUntil || targetMs <= Date.now()) return;
+    isTimeStopped = true;
+    cooldownUntil = Date.now() + 2600;
+    animeFx?.playTimeStop?.();
+    world3d?.setTimeFrozen?.(true);
+    document.body.classList.add('is-time-stopped');
+    if (toastEl) toastEl.hidden = false;
+    window.setTimeout(() => {
+      isTimeStopped = false;
+      document.body.classList.remove('is-time-stopped');
+      world3d?.setTimeFrozen?.(false);
+      if (toastEl) toastEl.hidden = true;
+      update();
+    }, 1500);
+  });
 }
 
 function setupCopyLinkButton() {

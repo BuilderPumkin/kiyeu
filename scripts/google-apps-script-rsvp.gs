@@ -1,3 +1,5 @@
+/* global SpreadsheetApp, ContentService, LockService */
+/* eslint-disable no-unused-vars */
 /**
  * Google Apps Script — Thu thập RSVP & Đồng bộ Sổ Lưu Bút Thiệp Tarot Kỷ Yếu K28
  *
