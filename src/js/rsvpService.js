@@ -72,10 +72,11 @@ export function createRsvpService(rsvpConfig, { onGuestSubmitted, onViewVip, ani
   }
 
   async function submitRsvp(formValues) {
+    const attendingVal = formValues.attending || 'yes';
     const entry = {
       name: formValues.name.trim(),
-      attending: formValues.attending || 'yes',
-      guests: Math.max(1, Math.min(10, Number(formValues.guests) || 1)),
+      attending: attendingVal,
+      guests: attendingVal === 'no' ? 0 : Math.max(1, Math.min(10, Number(formValues.guests) || 1)),
       wish: (formValues.wish || '').trim(),
       cardRank: 'A3K28',
       timestamp: new Date().toISOString(),
@@ -139,7 +140,7 @@ export function createRsvpService(rsvpConfig, { onGuestSubmitted, onViewVip, ani
           </label>
         </div>
       </div>
-      <div class="form-field">
+      <div class="form-field form-field--guests">
         <label for="${uid}-guests" class="form-label">Đi cùng mấy người?</label>
         <select id="${uid}-guests" name="guests" class="form-input">
           <option value="1">1 người (Chỉ mình tôi)</option>
@@ -209,8 +210,21 @@ export function createRsvpService(rsvpConfig, { onGuestSubmitted, onViewVip, ani
 
     const nameInput = form.querySelector(`#${uid}-name`);
     const nameErr = form.querySelector(`#${uid}-err`);
+    const guestsField = form.querySelector('.form-field--guests');
+    const guestsSelect = form.querySelector(`#${uid}-guests`);
     const feedbackEl = form.querySelector('.js-rsvp-feedback');
     const submitBtn = form.querySelector('.js-rsvp-submit');
+
+    const syncGuestsVisibility = () => {
+      const attending = form.querySelector('input[name="attending"]:checked')?.value || 'yes';
+      const hide = attending === 'no';
+      if (guestsField) guestsField.hidden = hide;
+      if (guestsSelect) guestsSelect.disabled = hide;
+    };
+    form.querySelectorAll('input[name="attending"]').forEach((radio) => {
+      radio.addEventListener('change', syncGuestsVisibility);
+    });
+    syncGuestsVisibility();
 
     nameInput.addEventListener('input', () => {
       nameInput.removeAttribute('aria-invalid');
@@ -239,18 +253,26 @@ export function createRsvpService(rsvpConfig, { onGuestSubmitted, onViewVip, ani
       const result = await submitRsvp({
         name: nameVal,
         attending: form.querySelector('input[name="attending"]:checked')?.value || 'yes',
-        guests: form.querySelector(`#${uid}-guests`)?.value || '1',
+        guests: guestsSelect?.value || '1',
         wish: form.querySelector(`#${uid}-wish`)?.value || '',
       });
 
       submitBtn.disabled = false;
       if (span) span.textContent = 'Gửi xác nhận tham dự';
       form.reset();
+      syncGuestsVisibility();
       renderList();
 
       feedbackEl.innerHTML = '';
+      feedbackEl.classList.toggle('is-warning', !result.syncedRemote);
       const msgSpan = document.createElement('span');
-      msgSpan.textContent = `✓ Đã ghi nhận xác nhận từ ${result.entry.name}! Thẻ Stand Pass VIP đã mở khóa.`;
+      if (result.syncedRemote) {
+        msgSpan.textContent = `✓ Đã gửi xác nhận & lời chúc từ ${result.entry.name}! Thẻ Stand Pass VIP đã mở khóa.`;
+      } else if (!result.hasWebhook) {
+        msgSpan.textContent = `✓ Đã lưu tạm trên máy bạn (chủ tiệc chưa bật đồng bộ trực tuyến). Thẻ Stand Pass VIP đã mở khóa.`;
+      } else {
+        msgSpan.textContent = `⚠ Không kết nối được máy chủ — đã lưu tạm trên máy bạn, vui lòng thử lại khi có mạng.`;
+      }
       const viewVipBtn = document.createElement('button');
       viewVipBtn.type = 'button';
       viewVipBtn.className = 'btn btn--primary btn--sm';

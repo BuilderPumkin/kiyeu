@@ -20,7 +20,36 @@ async function bootstrap() {
   initReticleCursor();
   const rippleBg = initRippleBackground();
   const animeFx = createAnimeFx();
-  const world3d = initWorld3D();
+
+  const loaderEl = document.getElementById('cosmic-loader');
+  const loaderBar = document.getElementById('cosmic-loader-bar');
+  let loaderClosed = false;
+  const finishLoader = () => {
+    if (loaderClosed || !loaderEl) return;
+    loaderClosed = true;
+    if (loaderBar) loaderBar.style.width = '100%';
+    loaderEl.classList.add('is-done');
+    window.setTimeout(() => {
+      loaderEl.hidden = true;
+    }, 460);
+  };
+  const loaderSafetyTimer = window.setTimeout(finishLoader, 3200);
+
+  const world3d = initWorld3D({
+    onLoadProgress(loaded, total) {
+      const pct = total > 0 ? Math.min(100, Math.round((loaded / total) * 100)) : 100;
+      if (loaderBar) loaderBar.style.width = `${pct}%`;
+      if (loaded >= total) {
+        window.clearTimeout(loaderSafetyTimer);
+        window.setTimeout(finishLoader, 180);
+      }
+    },
+  });
+  if (!world3d) {
+    window.clearTimeout(loaderSafetyTimer);
+    finishLoader();
+  }
+
   const storyTimeline = initStoryTimeline(world3d);
 
   // Sync Three.js Arcane Ring rotation & rim lighting with Tarot Carousel

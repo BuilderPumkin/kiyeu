@@ -34,6 +34,7 @@ export function initTarotDeck({ data, animeFx, rsvpService, world3d }) {
   const stageArenaEl = document.getElementById('pentagram-stage-arena');
   const carouselEl = document.getElementById('tarot-carousel');
   const compassEl = document.getElementById('pentagram-compass');
+  const mobileNavEl = document.getElementById('mobile-stand-nav');
   const atmosphereEl = document.getElementById('stand-atmosphere-glow');
 
   // Borderless Floating Stand Info (directly over deep space!)
@@ -55,6 +56,7 @@ export function initTarotDeck({ data, animeFx, rsvpService, world3d }) {
   const vipNameInput = document.getElementById('vip-guest-name');
   const vipCanvas = document.getElementById('vip-pass-canvas');
   const vipDownloadBtn = document.getElementById('btn-download-vip');
+  const vipStatusEl = document.getElementById('vip-download-status');
 
   const cards = Array.isArray(data?.cards) ? data.cards : [];
   const flippedSet = loadFlippedSet();
@@ -138,9 +140,9 @@ export function initTarotDeck({ data, animeFx, rsvpService, world3d }) {
         <p class="v-addr venue-cosmic__addr"></p>
         <p class="v-coords venue-cosmic__coords"></p>
         <div class="venue-actions">
-          <a class="btn btn--primary btn--sm v-map" target="_blank" rel="noopener noreferrer" data-cursor-lock>Open Google Maps</a>
-          <a class="btn btn--ghost btn--sm v-cal" target="_blank" rel="noopener noreferrer" data-cursor-lock>Add to Calendar</a>
-          <button type="button" class="btn btn--ghost btn--sm v-copy" data-cursor-lock>Copy Address</button>
+          <a class="btn btn--primary btn--sm v-map" target="_blank" rel="noopener noreferrer" data-cursor-lock>Mở Google Maps</a>
+          <a class="btn btn--ghost btn--sm v-cal" target="_blank" rel="noopener noreferrer" data-cursor-lock>Thêm vào Lịch</a>
+          <button type="button" class="btn btn--ghost btn--sm v-copy" data-cursor-lock>Sao chép địa chỉ</button>
         </div>
         <p class="copy-feedback v-fb" hidden role="status"></p>
       `;
@@ -153,7 +155,7 @@ export function initTarotDeck({ data, animeFx, rsvpService, world3d }) {
         const fb = box.querySelector('.v-fb');
         try {
           await navigator.clipboard.writeText(`${data.event?.venueName} — ${data.event?.venueAddress}`);
-          fb.textContent = '✓ Address copied to clipboard.';
+          fb.textContent = '✓ Đã sao chép địa chỉ.';
         } catch {
           fb.textContent = data.event?.venueAddress || '';
         }
@@ -281,10 +283,36 @@ export function initTarotDeck({ data, animeFx, rsvpService, world3d }) {
       });
     }
 
+    if (mobileNavEl) {
+      mobileNavEl.querySelectorAll('.mobile-stand-pill').forEach((btn, i) => {
+        const active = i === activeIdx;
+        const lit = flippedSet.has(cards[i]?.id);
+        btn.classList.toggle('is-active', active);
+        btn.classList.toggle('is-opened', lit);
+        btn.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+    }
+
     if (floatingInfoEl) {
       floatingInfoEl.hidden = effectiveMode === 'overview';
     }
     updateCarouselCache();
+  }
+
+  // Fallback 5-point pentagon coordinates when arcane-ring.glb is still loading or WebGL is unavailable
+  function computeFallbackVertices(vw, vh, isFocus) {
+    const r = Math.min(vw, vh) * (isFocus ? 0.21 : 0.30);
+    const cx = isFocus ? vw * 0.28 : vw * 0.5;
+    const cy = vh * 0.5;
+    const spinDeg = isFocus ? -activeIdx * 72 : 0;
+    return Array.from({ length: 5 }, (_, i) => {
+      const ang = ((-90 + i * 72 + spinDeg) * Math.PI) / 180;
+      return {
+        x: cx + Math.cos(ang) * r,
+        y: cy + Math.sin(ang) * r,
+        z: 0,
+      };
+    });
   }
 
   // Zero-thrash GPU-only per-card interpolation driven synchronously by world3d.renderFrame!
@@ -293,13 +321,13 @@ export function initTarotDeck({ data, animeFx, rsvpService, world3d }) {
 
     const secRect = sectionEl ? sectionEl.getBoundingClientRect() : null;
     const vh = Math.max(window.innerHeight, 1);
+    const vw = Math.max(window.innerWidth, 1);
     const inView = secRect ? secRect.top <= vh * 0.28 && secRect.bottom >= vh * 0.45 : false;
-    const show = Boolean(inView && ready);
-    const nextVis = show ? 'visible' : 'hidden';
+    const nextVis = inView ? 'visible' : 'hidden';
     if (carouselEl.style.visibility !== nextVis) {
       carouselEl.style.visibility = nextVis;
     }
-    if (!show) {
+    if (!inView) {
       carouselEl.style.opacity = '0';
       return;
     }
@@ -308,14 +336,15 @@ export function initTarotDeck({ data, animeFx, rsvpService, world3d }) {
 
     updateCarouselCache();
     const isOverview = stageMode === 'overview';
-    const heroX = window.innerWidth >= 1440 ? -365 : -270;
+    const activeVerts = ready && verts?.length === 5 ? verts : computeFallbackVertices(vw, vh, !isOverview);
+    const heroX = vw >= 1440 ? -365 : -270;
     const vEase = 1 - Math.exp(-11.0 * dt);
     const hEase = 1 - Math.exp(-8.5 * dt);
 
     for (let i = 0; i < cachedCardEls.length; i++) {
       const el = cachedCardEls[i];
       const st = cardStates[i];
-      const v = verts[i];
+      const v = activeVerts[i];
       if (!st || !v) continue;
 
       const isHero = !isOverview && i === activeIdx;
@@ -339,7 +368,32 @@ export function initTarotDeck({ data, animeFx, rsvpService, world3d }) {
     }
   }
 
-  world3d?.setVertexListener?.(onWorldVertices);
+  if (world3d?.setVertexListener) {
+    world3d.setVertexListener(onWorldVertices);
+  } else {
+    let lastFallbackTs = performance.now();
+    let fallbackRaf = 0;
+    const stepFallback = (now) => {
+      if (document.hidden) {
+        fallbackRaf = 0;
+        return;
+      }
+      const dt = Math.min((now - lastFallbackTs) * 0.001, 0.05);
+      lastFallbackTs = now;
+      onWorldVertices(null, false, dt);
+      fallbackRaf = requestAnimationFrame(stepFallback);
+    };
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden && fallbackRaf) {
+        cancelAnimationFrame(fallbackRaf);
+        fallbackRaf = 0;
+      } else if (!document.hidden && !fallbackRaf) {
+        lastFallbackTs = performance.now();
+        fallbackRaf = requestAnimationFrame(stepFallback);
+      }
+    });
+    fallbackRaf = requestAnimationFrame(stepFallback);
+  }
   const syncPentagramLayout = syncPentagramMeta;
 
   function renderFloatingInfo(index) {
@@ -524,6 +578,23 @@ export function initTarotDeck({ data, animeFx, rsvpService, world3d }) {
     });
 
     compassEl.appendChild(svg);
+
+    if (mobileNavEl) {
+      mobileNavEl.innerHTML = '';
+      cards.forEach((card, i) => {
+        const pill = document.createElement('button');
+        pill.type = 'button';
+        pill.className = 'mobile-stand-pill';
+        pill.setAttribute('role', 'tab');
+        pill.setAttribute('aria-label', `Mở Stand ${card.roman}: ${card.titleEn}`);
+        pill.style.setProperty('--v-accent', card.accentHex);
+        pill.textContent = card.roman;
+        pill.addEventListener('click', () => {
+          focusStand(i, { allowBurst: true, scrollSync: false });
+        });
+        mobileNavEl.appendChild(pill);
+      });
+    }
   }
 
   function renderCarousel() {
@@ -678,9 +749,50 @@ export function initTarotDeck({ data, animeFx, rsvpService, world3d }) {
     syncPentagramLayout();
   }, { passive: true });
 
+  // Touch swipe navigation on mobile (<= 900px)
+  if (carouselEl) {
+    let swipeStartX = 0;
+    let swipeStartY = 0;
+    let swiping = false;
+    carouselEl.addEventListener('touchstart', (e) => {
+      if (isQuickRead || !e.touches?.length) return;
+      swipeStartX = e.touches[0].clientX;
+      swipeStartY = e.touches[0].clientY;
+      swiping = true;
+    }, { passive: true });
+    carouselEl.addEventListener('touchend', (e) => {
+      if (!swiping || isQuickRead || !e.changedTouches?.length) return;
+      swiping = false;
+      const dx = e.changedTouches[0].clientX - swipeStartX;
+      const dy = e.changedTouches[0].clientY - swipeStartY;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+        if (dx < 0) focusStand(activeIdx + 1, { allowBurst: true, scrollSync: false });
+        else focusStand(activeIdx - 1, { allowBurst: true, scrollSync: false });
+      }
+    }, { passive: true });
+  }
+
   heroRsvpBtn?.addEventListener('click', () => {
+    if (isQuickRead) {
+      const rsvpArticle = quickViewEl?.querySelector('[data-card-id="made-in-heaven"]');
+      if (rsvpArticle) {
+        rsvpArticle.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        window.setTimeout(() => {
+          rsvpArticle.querySelector('input[name="name"]')?.focus({ preventScroll: true });
+        }, 450);
+      }
+      return;
+    }
     const rsvpIdx = cards.findIndex((c) => c.id === 'made-in-heaven');
-    if (rsvpIdx >= 0) focusStand(rsvpIdx, { allowBurst: true, scrollSync: true });
+    if (rsvpIdx < 0) return;
+    if (window.innerWidth <= 900) {
+      focusStand(rsvpIdx, { allowBurst: true, scrollSync: false });
+      window.setTimeout(() => {
+        floatingInfoEl?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 120);
+      return;
+    }
+    focusStand(rsvpIdx, { allowBurst: true, scrollSync: true });
   });
 
   // ---------------------------------------------------------
@@ -692,6 +804,7 @@ export function initTarotDeck({ data, animeFx, rsvpService, world3d }) {
     for (const card of cards) {
       const article = document.createElement('article');
       article.className = 'quick-read-card';
+      article.setAttribute('data-card-id', card.id);
       article.style.setProperty('--card-accent', card.accentHex);
 
       const head = document.createElement('div');
@@ -823,12 +936,13 @@ export function initTarotDeck({ data, animeFx, rsvpService, world3d }) {
 
     ctx.fillStyle = '#C2C0D4';
     ctx.font = '500 20px "Be Vietnam Pro", sans-serif';
-    ctx.fillText('Sunday, Dec 27, 2026 · 08:30 — 11:30', 56, 310, w - 380);
-    ctx.fillText('Phan Huy Chu High School — Dong Da', 56, 348, w - 380);
+    const cleanDate = (data.event?.displayDate || '27/12/2026').replace(/\u00A0/g, ' ');
+    ctx.fillText(`${cleanDate} · ${data.event?.displayTime || '08:30 — 11:30'}`, 56, 310, w - 380);
+    ctx.fillText(data.event?.venueName || 'THPT Phan Huy Chú — Đống Đa', 56, 348, w - 380);
 
     ctx.fillStyle = '#E8C56E';
     ctx.font = '600 17px "JetBrains Mono", monospace';
-    ctx.fillText('TO BE CONTINUED ▸ NGO QUANG THANH HUNG', 56, 444, w - 360);
+    ctx.fillText(`TO BE CONTINUED ▸ ${(data.host?.name || 'NGO QUANG THANH HUNG').toUpperCase()}`, 56, 444, w - 360);
   }
 
   function renderVipPicker() {
@@ -873,10 +987,53 @@ export function initTarotDeck({ data, animeFx, rsvpService, world3d }) {
   vipDownloadBtn?.addEventListener('click', () => {
     if (!vipCanvas) return;
     animeFx?.playUnlockChime();
-    const link = document.createElement('a');
-    link.download = `Stand-Pass-K28-${selectedVipStandId || 'vip'}.png`;
-    link.href = vipCanvas.toDataURL('image/png');
-    link.click();
+    const guestRaw = vipNameInput?.value.trim() || '';
+    if (vipStatusEl) {
+      if (!guestRaw) {
+        vipStatusEl.textContent = 'Mẹo: Bạn có thể nhập tên ở ô bên trên để in lên thẻ (đang tải bản mặc định A3K28 FRIEND).';
+        vipStatusEl.hidden = false;
+      } else {
+        vipStatusEl.textContent = `✓ Đã xuất thẻ Stand Pass K28 cho ${guestRaw}.`;
+        vipStatusEl.hidden = false;
+      }
+    }
+
+    const fileName = `Stand-Pass-K28-${selectedVipStandId || 'vip'}.png`;
+    const isTouch = window.matchMedia?.('(pointer: coarse)').matches || /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+
+    const fallbackDownload = (blobOrUrl, isBlob) => {
+      const url = isBlob ? URL.createObjectURL(blobOrUrl) : blobOrUrl;
+      const link = document.createElement('a');
+      link.download = fileName;
+      link.href = url;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      if (isBlob) window.setTimeout(() => URL.revokeObjectURL(url), 4000);
+    };
+
+    if (vipCanvas.toBlob) {
+      vipCanvas.toBlob(async (blob) => {
+        if (!blob) {
+          fallbackDownload(vipCanvas.toDataURL('image/png'), false);
+          return;
+        }
+        if (isTouch && navigator.canShare && typeof File !== 'undefined') {
+          try {
+            const file = new File([blob], fileName, { type: 'image/png' });
+            if (navigator.canShare({ files: [file] })) {
+              await navigator.share({ files: [file], title: 'Stand Pass K28' });
+              return;
+            }
+          } catch (err) {
+            if (err?.name === 'AbortError') return;
+          }
+        }
+        fallbackDownload(blob, true);
+      }, 'image/png');
+    } else {
+      fallbackDownload(vipCanvas.toDataURL('image/png'), false);
+    }
   });
 
   renderCarousel();
@@ -965,6 +1122,7 @@ function renderStandRadar(svg, pillsWrap, noteEl, standProfile) {
 }
 
 function startCountdown(isoDate) {
+  const wrapEl = document.getElementById('countdown-cosmic');
   const daysEl = document.getElementById('cd-days');
   const hoursEl = document.getElementById('cd-hours');
   const minsEl = document.getElementById('cd-mins');
@@ -974,15 +1132,31 @@ function startCountdown(isoDate) {
   if (Number.isNaN(targetMs)) return;
 
   const pad = (v) => String(Math.max(0, v)).padStart(2, '0');
+  let timer = 0;
   const update = () => {
-    const totalSec = Math.floor(Math.max(0, targetMs - Date.now()) / 1000);
+    const diff = targetMs - Date.now();
+    if (diff <= 0) {
+      if (wrapEl) {
+        const isLive = Date.now() < targetMs + 3 * 3600 * 1000;
+        wrapEl.innerHTML = `<p class="countdown-live-msg">${
+          isLive
+            ? '✦ Buổi lễ kỷ yếu A3K28 đang diễn ra! ✦'
+            : '✦ Cảm ơn A3K28 đã cùng nhau lưu giữ thanh xuân! ✦'
+        }</p>`;
+      }
+      if (timer) window.clearInterval(timer);
+      return;
+    }
+    const totalSec = Math.floor(diff / 1000);
     daysEl.textContent = pad(Math.floor(totalSec / 86400));
     hoursEl.textContent = pad(Math.floor((totalSec % 86400) / 3600));
     minsEl.textContent = pad(Math.floor((totalSec % 3600) / 60));
     secsEl.textContent = pad(totalSec % 60);
   };
   update();
-  window.setInterval(update, 1000);
+  if (targetMs > Date.now()) {
+    timer = window.setInterval(update, 1000);
+  }
 }
 
 function setupCopyLinkButton() {

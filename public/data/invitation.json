@@ -49,7 +49,7 @@
       "characterName": "The World Over Heaven",
       "characterImg": "./images/characters/twoh.webp",
       "sfxText": "ゴゴゴ",
-      "lead": "Four key moments on Sunday morning, Dec 27, 2026."
+      "lead": "Bốn cột mốc chính sáng Chủ Nhật, ngày 27/12/2026."
     },
     {
       "id": "star-platinum-requiem",
@@ -67,7 +67,7 @@
       "characterName": "Star Platinum Requiem",
       "characterImg": "./images/characters/sp-requiem-orange.webp",
       "sfxText": "オラオラ",
-      "lead": "34 Lane 49 Huynh Thuc Khang, Dong Da, Hanoi."
+      "lead": "34 Ngõ 49 Huỳnh Thúc Kháng, Láng Hạ, Đống Đa, Hà Nội."
     },
     {
       "id": "silver-chariot-requiem",
@@ -85,7 +85,7 @@
       "characterName": "Silver Chariot Requiem",
       "characterImg": "./images/characters/chariot-requiem.webp",
       "sfxText": "ドドーン!",
-      "lead": "Stick to monochrome & metallic tones for clean group photos."
+      "lead": "Ưu tiên tông đơn sắc và ánh kim để ảnh chụp tập thể thật đồng điệu."
     },
     {
       "id": "wonder-of-u",
@@ -103,7 +103,7 @@
       "characterName": "Wonder of U",
       "characterImg": "./images/characters/wonder-of-u.webp",
       "sfxText": "ゴゴ",
-      "lead": "Catch The Memory — 6 core stats of Ngo Quang Thanh Hung."
+      "lead": "Catch The Memory — 6 chỉ số cốt lõi của Ngô Quang Thành Hưng."
     },
     {
       "id": "made-in-heaven",
@@ -128,80 +128,80 @@
     "items": [
       {
         "time": "08:30",
-        "title": "Arrival & Check-in",
-        "desc": "Meet up at the main schoolyard."
+        "title": "Tập trung & Đón khách",
+        "desc": "Gặp nhau tại sân trường chính."
       },
       {
         "time": "09:15",
-        "title": "Class A3K28 Photo",
-        "desc": "Group portraits with teachers and classmates."
+        "title": "Chụp ảnh tập thể A3K28",
+        "desc": "Lưu niệm cùng thầy cô và cả lớp."
       },
       {
         "time": "10:00",
-        "title": "Solo Shots & Friends",
-        "desc": "Free photo session and JoJo poses together."
+        "title": "Chụp tự do & Bạn bè",
+        "desc": "Chụp cá nhân, theo nhóm và tạo dáng JoJo."
       },
       {
         "time": "11:00",
-        "title": "Farewell & Wishes",
-        "desc": "Wrap up K28 memories before closing."
+        "title": "Gửi lời chúc & Kết thúc",
+        "desc": "Khép lại sáng kỷ yếu đáng nhớ của K28."
       }
     ]
   },
   "dressCode": {
-    "summary": "Recommended outfit palette: White, Black, Beige, or Silver.",
+    "summary": "Gợi ý trang phục: Trắng, Đen, Be hoặc Bạc.",
     "swatches": [
-      { "name": "White", "hex": "#F2F0EA", "role": "Primary" },
-      { "name": "Black", "hex": "#14141C", "role": "Primary" },
-      { "name": "Beige", "hex": "#D8C7A8", "role": "Warm Tone" },
-      { "name": "Silver", "hex": "#C0C5CE", "role": "Accent" }
+      { "name": "Trắng", "hex": "#F2F0EA", "role": "Tông chính" },
+      { "name": "Đen", "hex": "#14141C", "role": "Tông chính" },
+      { "name": "Be", "hex": "#D8C7A8", "role": "Tông ấm" },
+      { "name": "Bạc", "hex": "#C0C5CE", "role": "Điểm nhấn" }
     ]
   },
   "standProfile": {
     "standName": "CATCH THE MEMORY",
-    "standMaster": "Ngo Quang Thanh Hung",
+    "standMaster": "Ngô Quang Thành Hưng",
     "stats": [
       {
         "label": "Potential",
         "shortLabel": "Potential",
         "rank": "∞",
         "value": 99,
-        "note": "Unlimited paths ahead after graduation."
+        "note": "Rất nhiều hướng đi phía trước sau khi tốt nghiệp."
       },
       {
         "label": "Deadline",
         "shortLabel": "Deadline",
         "rank": "S",
         "value": 97,
-        "note": "Ships right before the event horizon."
+        "note": "Luôn kịp tiến độ ngay sát giờ G."
       },
       {
         "label": "AI BIQ",
         "shortLabel": "AI BIQ",
         "rank": "A",
         "value": 91,
-        "note": "Fast synthesis with occasional sign-flip hallucinations."
+        "note": "Tổng hợp nhanh, đôi lúc bị nhầm dấu bất ngờ."
       },
       {
         "label": "Math",
         "shortLabel": "Math",
         "rank": "S+",
         "value": 99,
-        "note": "Peak calculation precision."
+        "note": "Độ chính xác tính toán ở mức đỉnh."
       },
       {
         "label": "Physics",
         "shortLabel": "Physics",
         "rank": "A+",
         "value": 93,
-        "note": "Solid mechanics and simulation sense."
+        "note": "Tư duy cơ học và mô phỏng vững vàng."
       },
       {
         "label": "English",
         "shortLabel": "English",
         "rank": "D",
         "value": 38,
-        "note": "Still buffing this stat."
+        "note": "Vẫn đang tích cực cày thêm chỉ số này."
       }
     ]
   },

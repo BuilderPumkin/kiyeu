@@ -88,7 +88,8 @@ function collectMeshes(root) {
  * Renders the 5 finalized Blender .glb models directly over the preserved
  * #06060B sparse cosmic starfield canvas with single ACES Filmic output.
  */
-export function initWorld3D() {
+export function initWorld3D(options = {}) {
+  const { onLoadProgress } = options || {};
   const canvas = document.getElementById('world-3d-canvas');
   if (!canvas) return null;
 
@@ -248,6 +249,15 @@ export function initWorld3D() {
 
   // Load all 5 finalized .glb assets in parallel
   const loader = new GLTFLoader();
+  const modelKeys = Object.keys(MODEL_PATHS);
+  const totalModels = modelKeys.length;
+  let loadedCount = 0;
+  const markLoaded = (key) => {
+    loadedCount += 1;
+    try {
+      onLoadProgress?.(loadedCount, totalModels, key);
+    } catch {}
+  };
   const desiredSizes = {
     arrow: 4.5,
     clockwork: 4.15,
@@ -305,10 +315,12 @@ export function initWorld3D() {
           wrapper.scale.setScalar(t.scale);
           applySlotOpacity(key, t.opacity);
         }
+        markLoaded(key);
       },
       undefined,
       (err) => {
         console.warn(`[world3d] Failed to load ${url}:`, err);
+        markLoaded(key);
       }
     );
   });
@@ -342,12 +354,11 @@ export function initWorld3D() {
   let elapsed = 0;
 
   const renderFrame = (now) => {
-    if (disposed) return;
-    rafId = requestAnimationFrame(renderFrame);
-    if (document.hidden) {
-      lastTime = now;
+    if (disposed || document.hidden) {
+      rafId = 0;
       return;
     }
+    rafId = requestAnimationFrame(renderFrame);
 
     const dt = Math.min((now - lastTime) * 0.001, 0.05);
     lastTime = now;
@@ -486,6 +497,20 @@ export function initWorld3D() {
     renderer.render(scene, camera);
   };
 
+  const onVisibilityChange = () => {
+    if (disposed) return;
+    if (document.hidden) {
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+    } else if (!rafId) {
+      lastTime = performance.now();
+      rafId = requestAnimationFrame(renderFrame);
+    }
+  };
+  document.addEventListener('visibilitychange', onVisibilityChange);
+
   rafId = requestAnimationFrame(renderFrame);
 
   return {
@@ -536,7 +561,9 @@ export function initWorld3D() {
     resize: onResize,
     dispose() {
       disposed = true;
-      cancelAnimationFrame(rafId);
+      if (rafId) cancelAnimationFrame(rafId);
+      rafId = 0;
+      document.removeEventListener('visibilitychange', onVisibilityChange);
       window.removeEventListener('pointermove', onPointerMove);
       window.removeEventListener('resize', onResize);
       pmrem.dispose();

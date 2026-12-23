@@ -9,6 +9,25 @@
     name="description"
     content="Thiệp mời Lễ Kỷ Yếu A3K28 phong cách Dark Tarot Storytelling &amp; JoJo Stand Gacha — Ngô Quang Thành Hưng, THPT Phan Huy Chú — Đống Đa."
   />
+  <!-- Open Graph / Social Share Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="vi_VN" />
+  <meta property="og:url" content="https://builderpumkin.github.io/kiyeu/" />
+  <meta property="og:title" content="Thiệp Tarot Kỷ Yếu K28 — Ngô Quang Thành Hưng" />
+  <meta
+    property="og:description"
+    content="Chủ Nhật, 27/12/2026 · 08:30 — 11:30 · THPT Phan Huy Chú — Đống Đa. Khai mở 5 lá bài Stand và xác nhận tham dự cùng A3K28!"
+  />
+  <meta property="og:image" content="https://builderpumkin.github.io/kiyeu/images/og-preview.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Thiệp Tarot Kỷ Yếu K28 — Ngô Quang Thành Hưng" />
+  <meta
+    name="twitter:description"
+    content="Chủ Nhật, 27/12/2026 · 08:30 — 11:30 · THPT Phan Huy Chú — Đống Đa. Khai mở 5 lá bài Stand và xác nhận tham dự cùng A3K28!"
+  />
+  <meta name="twitter:image" content="https://builderpumkin.github.io/kiyeu/images/og-preview.png" />
   <link
     rel="icon"
     type="image/svg+xml"
@@ -27,6 +46,16 @@
   <link rel="stylesheet" href="./src/css/main.css" />
 </head>
 <body>
+  <div id="cosmic-loader" class="cosmic-loader" role="status" aria-live="polite">
+    <div class="cosmic-loader__inner">
+      <svg class="cosmic-loader__star" viewBox="0 0 64 64" aria-hidden="true">
+        <path d="M32 4 L38 26 L60 32 L38 38 L32 60 L26 38 L4 32 L26 26 Z" fill="none" stroke="currentColor" stroke-width="2" />
+      </svg>
+      <p class="cosmic-loader__text">Đang triệu hồi không gian K28…</p>
+      <div class="cosmic-loader__track"><div id="cosmic-loader-bar" class="cosmic-loader__bar"></div></div>
+    </div>
+  </div>
+
   <a class="skip-to-content" href="#chapter-stands">Đi tới bộ bài Stand K28</a>
 
   <!-- Interactive Sparse Outer-Space Starfield Canvas (preserved untouched!) -->
@@ -157,7 +186,7 @@
           </div>
 
           <!-- Tier 2: Open Borderless Countdown (separated by golden star dots) -->
-          <div class="time-tier countdown--cosmic" aria-label="Đếm ngược tới lễ kỷ yếu">
+          <div class="time-tier countdown--cosmic" id="countdown-cosmic" aria-label="Đếm ngược tới lễ kỷ yếu">
             <div class="cosmic-unit">
               <span class="cosmic-num" id="cd-days">00</span>
               <span class="cosmic-label">Ngày</span>
@@ -199,6 +228,9 @@
           <div id="pentagram-stage-arena" class="pentagram-stage-arena" data-mode="overview">
             <div id="tarot-carousel" class="tarot-carousel tarot-carousel--pentagram" role="region" aria-label="Ngôi sao 5 lá bài Stand"></div>
 
+            <!-- Subtle Overview Interaction Hint (Desktop only, fades in focus) -->
+            <p class="pentagram-hint pentagram-hint--desktop" aria-hidden="true">Cuộn tiếp hoặc chạm vào thẻ để thức tỉnh</p>
+
             <!-- Suggestion #1: Glowing Constellation Tether SVG -->
             <svg id="constellation-tether" class="constellation-tether" viewBox="0 0 220 40" preserveAspectRatio="none" aria-hidden="true">
               <circle cx="8" cy="20" r="4" class="tether-node" />
@@ -207,7 +239,7 @@
             </svg>
 
             <!-- Borderless Floating Stand Info directly over Deep Space -->
-            <aside id="floating-stand-info" class="floating-stand-info" aria-live="polite" hidden>
+            <aside id="floating-stand-info" class="floating-stand-info" data-lenis-prevent aria-live="polite" hidden>
               <div class="floating-info__head">
                 <span id="floating-info-eyebrow" class="spread-eyebrow"></span>
                 <span id="floating-info-rarity" class="spread-rarity-pill"></span>
@@ -221,6 +253,8 @@
           <!-- Suggestion #4: Minimal Interactive Mini 5-Pointed Star Compass -->
           <div class="carousel-controls pentagram-controls">
             <div id="pentagram-compass" class="pentagram-compass" role="tablist" aria-label="La bàn ngôi sao 5 cánh"></div>
+            <div id="mobile-stand-nav" class="mobile-stand-nav" role="tablist" aria-label="Chọn nhanh 5 lá bài Stand"></div>
+            <p class="pentagram-hint pentagram-hint--mobile">Vuốt ngang hoặc chạm số để chuyển thẻ</p>
           </div>
         </div>
 
@@ -275,6 +309,7 @@
                 <span>Tải thẻ PNG</span>
               </button>
             </div>
+            <p id="vip-download-status" class="vip-download-status" role="status" hidden></p>
           </div>
         </div>
       </div>

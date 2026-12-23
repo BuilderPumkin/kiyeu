@@ -2495,15 +2495,15 @@ body.has-reticle-cursor textarea {
 /* =========================================================
    CHAPTER II — 5-POINT STAR PENTAGRAM STAGE & FLOATING INFO
    ========================================================= */
-/* Generous Inter-Chapter Cosmic Breathing Space (prevents chapters from touching!) */
+/* Balanced Inter-Chapter Cosmic Breathing Space */
 .chapter-prologue,
 .chapter-convergence,
 .chapter-stands--pentagram {
-  margin-bottom: 55dvh;
+  margin-bottom: 24dvh;
 }
 
 .chapter-epilogue {
-  padding-top: 16dvh;
+  padding-top: 12dvh;
 }
 
 .chapter-stands--pentagram {
@@ -2944,4 +2944,186 @@ body.has-reticle-cursor textarea {
   .dress-orbs {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+}
+
+/* =========================================================
+   COSMIC PRELOADER (Fix #2)
+   ========================================================= */
+.cosmic-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 400;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 50% 45%, #11101b 0%, #06060b 75%);
+  transition: opacity 0.42s ease, visibility 0.42s ease;
+}
+
+.cosmic-loader.is-done {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.cosmic-loader__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 24px;
+  text-align: center;
+}
+
+.cosmic-loader__star {
+  width: 52px;
+  height: 52px;
+  color: var(--tarot-gold);
+  animation: loaderSpin 2.8s linear infinite;
+  filter: drop-shadow(0 0 16px rgba(232, 197, 110, 0.55));
+}
+
+@keyframes loaderSpin {
+  to { transform: rotate(360deg); }
+}
+
+.cosmic-loader__text {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-secondary);
+}
+
+.cosmic-loader__track {
+  width: min(240px, 70vw);
+  height: 2px;
+  background: rgba(232, 197, 110, 0.18);
+  overflow: hidden;
+}
+
+.cosmic-loader__bar {
+  width: 12%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--tarot-gold) 0%, var(--tarot-gold-bright) 100%);
+  box-shadow: 0 0 10px rgba(232, 197, 110, 0.65);
+  transition: width 0.25s ease;
+}
+
+/* =========================================================
+   PENTAGRAM HINTS, MOBILE 44x44 NAV, RSVP WARNING & COUNTDOWN
+   ========================================================= */
+.pentagram-hint {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(232, 197, 110, 0.78);
+  text-align: center;
+  pointer-events: none;
+  user-select: none;
+}
+
+.pentagram-hint--desktop {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 6px 14px;
+  background: rgba(6, 6, 11, 0.58);
+  border: 1px solid rgba(232, 197, 110, 0.28);
+  border-radius: 999px;
+  opacity: 1;
+  transition: opacity 0.35s ease;
+  z-index: 20;
+}
+
+.pentagram-stage-arena[data-mode="focus"] .pentagram-hint--desktop {
+  opacity: 0;
+}
+
+.pentagram-hint--mobile,
+.mobile-stand-nav {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .pentagram-hint--desktop,
+  .pentagram-compass {
+    display: none;
+  }
+
+  .pentagram-controls {
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .mobile-stand-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: nowrap;
+  }
+
+  .mobile-stand-pill {
+    width: 46px;
+    height: 46px;
+    border-radius: 999px;
+    border: 1.5px solid rgba(232, 197, 110, 0.38);
+    background: rgba(11, 10, 18, 0.85);
+    color: var(--ink-secondary);
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 0.18s ease, border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .mobile-stand-pill.is-opened {
+    border-color: var(--v-accent, var(--tarot-gold));
+    color: var(--ink-primary);
+  }
+
+  .mobile-stand-pill.is-active {
+    background: var(--v-accent, var(--tarot-gold));
+    border-color: #efece6;
+    color: #0b0a12;
+    transform: translateY(-2px);
+    box-shadow: 0 0 18px var(--v-accent, rgba(232, 197, 110, 0.55));
+  }
+
+  .pentagram-hint--mobile {
+    display: block;
+    font-size: 0.68rem;
+    color: var(--ink-muted);
+  }
+}
+
+.form-feedback.is-warning {
+  border-color: rgba(232, 197, 110, 0.65);
+  color: var(--tarot-gold-bright);
+  background: rgba(232, 197, 110, 0.08);
+}
+
+.vip-download-status {
+  margin: 10px 0 0;
+  font-size: var(--text-xs);
+  color: var(--tarot-gold-bright);
+  line-height: 1.5;
+}
+
+.countdown-live-msg {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 1.1rem + 0.9vw, 1.85rem);
+  font-weight: 700;
+  color: var(--tarot-gold-bright);
+  text-shadow: 0 0 22px rgba(232, 197, 110, 0.45);
 }
